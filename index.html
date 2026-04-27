@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LandWatch | Local Land Use Viewer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <span class="logo-text">Land<span>Watch</span></span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary" onclick="document.querySelector('.submission-section').scrollIntoView({behavior: 'smooth'})">New Report</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>Documenting local landscape changes.</h1>
+            <p class="hero-sub">A community-driven archive for tracking land use transformations through interactive photography.</p>
+        </section>
+
+        <section class="submission-section">
+            <div class="main-form">
+                <div class="form-header">
+                    <h2>Record a change</h2>
+                    <p>Upload before and after imagery to document local transformations.</p>
+                </div>
+                
+                <form id="submissionForm">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Location Name</label>
+                            <input type="text" id="location" placeholder="e.g. Oakwood Forest" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Category</label>
+                            <select id="category">
+                                <option value="urban">Urban Development</option>
+                                <option value="nature">Nature & Parks</option>
+                                <option value="industrial">Industrial</option>
+                                <option value="water">Waterways</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Impact Scale</label>
+                            <div class="radio-group">
+                                <label class="radio-pill">
+                                    <input type="radio" name="impact" value="low" checked>
+                                    <span>Low</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="impact" value="medium">
+                                    <span>Mid</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="impact" value="high">
+                                    <span>High</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="upload-canvas-wrapper">
+                        <div class="upload-canvas" id="beforeCanvas">
+                            <input type="file" id="beforeImage" accept="image/*" hidden>
+                            <div class="upload-inner">
+                                <span>Upload Before Image</span>
+                            </div>
+                            <img id="beforePreview" class="canvas-preview">
+                        </div>
+                        <div class="upload-canvas" id="afterCanvas">
+                            <input type="file" id="afterImage" accept="image/*" hidden>
+                            <div class="upload-inner">
+                                <span>Upload After Image</span>
+                            </div>
+                            <img id="afterPreview" class="canvas-preview">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Observation</label>
+                        <textarea id="description" rows="3" placeholder="Describe what changed..." required></textarea>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <button type="submit" class="btn-primary" style="width: 100%;">Publish Report</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="archive-section">
+            <div class="archive-controls">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="searchInput" placeholder="Search archives by location...">
+                </div>
+                <div class="filter-pills">
+                    <button class="pill active" data-filter="all">All</button>
+                    <button class="pill" data-filter="urban">Urban</button>
+                    <button class="pill" data-filter="nature">Nature</button>
+                    <button class="pill" data-filter="industrial">Industrial</button>
+                </div>
+            </div>
+
+            <div id="gallery" class="gallery-layout">
+                <!-- Archive items will be injected here -->
+            </div>
+            
+            <div style="text-align: center; padding-top: 2rem;">
+                <span id="submissionCount" style="font-size: 0.875rem; color: var(--text-muted); font-weight: 500;">0 Archives</span>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast-notification">Archive published successfully</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
